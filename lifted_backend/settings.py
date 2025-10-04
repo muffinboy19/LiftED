@@ -134,3 +134,7 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ]
 }
+
+STRIPE_PUBLISHABLE_KEY = 'pk_test_...' # Your Publishable Key
+STRIPE_SECRET_KEY = 'sk_test_...' # Your Secret Key
+STRIPE_WEBHOOK_SECRET = 'whsec_...' 

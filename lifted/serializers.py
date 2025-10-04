@@ -4,6 +4,8 @@ from rest_framework.validators import UniqueValidator
 from django.contrib.auth.password_validation import validate_password
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+from .models import Campaign , Pledge
+
 
 class UserProfileSerializer(serializers.ModelSerializer):
     
@@ -51,4 +53,25 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         })
         return data
     
+    
+
+class CampaignSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Campaign
+        
+        fields = [
+            'id','creator','title','description','goal','pledged_amount','end_date','status'
+        ]
+        read_only_fields = ['creator']
+        
+        
+
+class PledgeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pledge
+        
+        fields = ['id','campaign','amount','status','backer','create_at']
+        
+        read_only_fields = ['backer']
+        
 

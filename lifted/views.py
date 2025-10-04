@@ -8,9 +8,11 @@ from django.shortcuts import render
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework import status , viewsets
 from rest_framework_simplejwt.views import TokenObtainPairView
-from .serializers import SignupSerializer 
+from .models import Campaign , Pledge
+from .permissions import IsOnwerOrReadOnly 
+from .serializers import SignupSerializer , CampaignSerializer , PledgeSerializer
 from .serializers import CustomTokenObtainPairSerializer ,UserProfileSerializer
 from rest_framework.permissions import IsAuthenticated
 
@@ -45,5 +47,31 @@ class UserProfileView(APIView):
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors,status=100)
+    
+    
+class CampaignViewSet(viewsets.ModelViewSet):
+    queryset = Campaign.objects.all()
+    serializer_class = CampaignSerializer
+    
+    permission_classes = [IsAuthenticated ,IsOnwerOrReadOnly]
+    
+    def perform_create(self,serialzer):
+        print(f"USER MAKING REQUEST: {self.request.user}")
+        serialzer.save(creator=self.request.user)
+        
+        
+        
+class PledgeViewSet(viewsets.ModelViewSet):
+    queryset = Pledge.objects.all()
+    serializer_class = PledgeSerializer
+    permission_classes = [IsAuthenticated]
+    
+    def get_queryset(self):
+        return self.request.user.pledges.all()
+    
+    def perform_create(self,serializer):
+        serializer.save(backer=self.request.user)
+        
+    
         
         
